@@ -1,0 +1,55 @@
+# INTENTIONALLY VULNERABLE — DEMO USE ONLY
+# Update the image reference after you push to your registry.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-records-api
+  namespace: civic-insights
+  labels:
+    app: java-records-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-records-api
+  template:
+    metadata:
+      labels:
+        app: java-records-api
+    spec:
+      containers:
+        - name: java-records-api
+          # TODO: replace REPLACE_ME with your Quay.io namespace after pushing the image
+          image: quay.io/REPLACE_ME/civic-insights-java:0.1.0
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /api/records/health
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-records-api
+  namespace: civic-insights
+spec:
+  selector:
+    app: java-records-api
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: java-records-api
+  namespace: civic-insights
+spec:
+  to:
+    kind: Service
+    name: java-records-api
+  port:
+    targetPort: 8080

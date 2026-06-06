@@ -1,0 +1,55 @@
+# INTENTIONALLY VULNERABLE — DEMO USE ONLY
+# Update the image reference after you push to your registry.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-reporting-service
+  namespace: civic-insights
+  labels:
+    app: node-reporting-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-reporting-service
+  template:
+    metadata:
+      labels:
+        app: node-reporting-service
+    spec:
+      containers:
+        - name: node-reporting-service
+          # TODO: replace REPLACE_ME with your Quay.io namespace after pushing the image
+          image: quay.io/REPLACE_ME/civic-insights-node:0.1.0
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-reporting-service
+  namespace: civic-insights
+spec:
+  selector:
+    app: node-reporting-service
+  ports:
+    - port: 3000
+      targetPort: 3000
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: node-reporting-service
+  namespace: civic-insights
+spec:
+  to:
+    kind: Service
+    name: node-reporting-service
+  port:
+    targetPort: 3000

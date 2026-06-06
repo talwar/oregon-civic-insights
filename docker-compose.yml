@@ -1,0 +1,27 @@
+# ============================================================
+# Oregon Civic Insights — local dev runner
+# INTENTIONALLY VULNERABLE — DEMO USE ONLY
+# ============================================================
+version: "3.8"
+
+services:
+  java-records-api:
+    build: ./services/java-records-api
+    image: civic-insights-java:0.1.0
+    ports:
+      - "8080:8080"
+    container_name: civic-insights-java
+
+  python-insights-api:
+    build: ./services/python-insights-api
+    image: civic-insights-python:0.1.0
+    ports:
+      - "8000:8000"
+    container_name: civic-insights-python
+
+  node-reporting-service:
+    build: ./services/node-reporting-service
+    image: civic-insights-node:0.1.0
+    ports:
+      - "3000:3000"
+    container_name: civic-insights-node

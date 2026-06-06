@@ -1,0 +1,18 @@
+# ============================================================
+# INTENTIONALLY VULNERABLE DEPENDENCY PINS — DEMO USE ONLY
+# ============================================================
+# Planted CVEs:
+#   CVE-2023-43804  urllib3 1.26.5   Critical (cookie leak on redirect)
+#   CVE-2020-1747   pyyaml 5.1       Critical (arbitrary code exec via yaml.load)
+#   CVE-2018-18074  requests 2.19.1  Critical (credential leak over HTTP redirect)
+#   CVE-2019-10906  jinja2 2.10      Medium   (sandbox escape; fixed in 2.10.1)
+#   CVE-2018-1000656 flask 0.12.2    High     (DoS via crafted JSON)
+# ============================================================
+fastapi==0.68.0
+uvicorn==0.15.0
+requests==2.19.1
+urllib3==1.26.5
+pyyaml==5.1
+jinja2==2.10
+flask==0.12.2
+pydantic==1.8.2

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>gov.oregon</groupId>
+    <artifactId>java-records-api</artifactId>
+    <version>0.1.0</version>
+    <packaging>jar</packaging>
+
+    <name>Oregon Public Records API</name>
+    <description>Public Records lookup API for Oregon Civic Insights (INTENTIONALLY VULNERABLE — DEMO ONLY)</description>
+
+    <!--
+      ============================================================
+      INTENTIONALLY VULNERABLE DEPENDENCY VERSIONS — DEMO USE ONLY
+      ============================================================
+      The versions pinned below contain known, public CVEs so that
+      IBM Concert's SCA scanner can detect and correlate them.
+      DO NOT DEPLOY TO PRODUCTION.
+
+      Pinned CVEs:
+        CVE-2021-44228  log4j-core 2.14.1        Critical (Log4Shell)
+        CVE-2022-22965  spring-beans 5.3.15      Critical (Spring4Shell)
+        CVE-2020-36518  jackson-databind 2.12.0  High
+        CVE-2022-22978  spring-security 5.5.6    High
+        CVE-2020-13935  tomcat-embed-core 9.0.36 High
+      ============================================================
+    -->
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.5.6</version>
+        <relativePath/>
+    </parent>
+
+    <properties>
+        <java.version>11</java.version>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Pinned vulnerable versions (override Spring Boot managed versions) -->
+        <log4j2.version>2.14.1</log4j2.version>
+        <spring-framework.version>5.3.15</spring-framework.version>
+        <spring-security.version>5.5.6</spring-security.version>
+        <jackson.version>2.12.0</jackson.version>
+        <tomcat.version>9.0.36</tomcat.version>
+    </properties>
+
+    <dependencies>
+        <!-- Web stack (pulls in tomcat-embed-core 9.0.36 via property override) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <exclusions>
+                <!-- Replace default logback with log4j2 so Log4Shell version is on the classpath -->
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- log4j2 logging — CVE-2021-44228 (Log4Shell) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-log4j2</artifactId>
+        </dependency>
+
+        <!-- Spring Security — CVE-2022-22978 (authorization bypass) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- spring-beans — CVE-2022-22965 (Spring4Shell), pinned via spring-framework.version -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-beans</artifactId>
+            <version>5.3.15</version>
+        </dependency>
+
+        <!-- jackson-databind — CVE-2020-36518 (deeply nested JSON StackOverflow) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.12.0</version>
+        </dependency>
+
+        <!-- tomcat-embed-core — CVE-2020-13935 (WebSocket DoS) -->
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-core</artifactId>
+            <version>9.0.36</version>
+        </dependency>
+
+        <!-- log4j-core explicit pin — CVE-2021-44228 -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.14.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.14.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>java-records-api</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

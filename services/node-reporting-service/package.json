@@ -1,0 +1,19 @@
+{
+  "name": "node-reporting-service",
+  "version": "0.1.0",
+  "description": "Reporting service for Oregon Civic Insights (INTENTIONALLY VULNERABLE — DEMO ONLY)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "_comment_vulnerabilities": "INTENTIONALLY VULNERABLE DEPENDENCY PINS — DEMO ONLY. CVE-2019-10744 lodash 4.17.11, CVE-2021-23337 lodash 4.17.11, CVE-2019-10742 axios 0.18.0, CVE-2017-18214 moment 2.19.2, CVE-2020-7598 minimist 1.2.0",
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "4.17.11",
+    "axios": "0.18.0",
+    "moment": "2.19.2",
+    "minimist": "1.2.0",
+    "body-parser": "1.18.0"
+  },
+  "license": "MIT"
+}

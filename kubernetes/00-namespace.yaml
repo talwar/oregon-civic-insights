@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: civic-insights
+  labels:
+    app.kubernetes.io/part-of: oregon-civic-insights
+    demo: "intentionally-vulnerable"

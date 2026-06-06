@@ -1,0 +1,53 @@
+# ============================================================
+# Build all three container images on push.
+# Optionally pushes to Quay.io when QUAY_USERNAME / QUAY_TOKEN
+# repository secrets are set.
+# INTENTIONALLY VULNERABLE REPO — DEMO USE ONLY.
+# ============================================================
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  REGISTRY: quay.io
+  # Update to your namespace, e.g. quay.io/your-org
+  IMAGE_NAMESPACE: quay.io/REPLACE_ME
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - service: java-records-api
+            image: civic-insights-java
+          - service: python-insights-api
+            image: civic-insights-python
+          - service: node-reporting-service
+            image: civic-insights-node
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Quay.io
+        if: ${{ secrets.QUAY_USERNAME != '' && secrets.QUAY_TOKEN != '' }}
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_TOKEN }}
+
+      - name: Build (and push if credentials present)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./services/${{ matrix.service }}
+          push: ${{ secrets.QUAY_USERNAME != '' && secrets.QUAY_TOKEN != '' }}
+          tags: |
+            ${{ env.IMAGE_NAMESPACE }}/${{ matrix.image }}:latest
+            ${{ env.IMAGE_NAMESPACE }}/${{ matrix.image }}:0.1.0
